@@ -8,6 +8,7 @@ import {
   PERMIT_TYPES,
   type PermitApplication,
 } from "@/lib/types";
+import { useLocale } from "@/lib/locale-context";
 
 const ORDERED_STEPS = [
   "DEMANDE_RECUE",
@@ -18,6 +19,7 @@ const ORDERED_STEPS = [
 ] as const;
 
 export default function UserPermitsPage() {
+  const { t, locale } = useLocale();
   const [applications, setApplications] = useState<PermitApplication[]>([]);
   const [loading, setLoading] = useState(true);
   const [showModal, setShowModal] = useState(false);
@@ -67,14 +69,14 @@ export default function UserPermitsPage() {
       });
       const data = await res.json();
       if (!res.ok) {
-        setError(data.error ?? "Impossible de déposer la demande.");
+        setError(t(data.error ?? "Impossible de déposer la demande."));
       } else {
         setApplicantNotes("");
         setShowModal(false);
         await fetchApplications();
       }
     } catch {
-      setError("Erreur réseau.");
+      setError(t("Erreur réseau."));
     } finally {
       setSubmitting(false);
     }
@@ -85,10 +87,10 @@ export default function UserPermitsPage() {
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
           <h1 className="text-xl font-extrabold text-slate-900">
-            Mes demandes de permis
+            {t("Mes demandes de permis")}
           </h1>
           <p className="mt-1 text-sm text-slate-600">
-            Suivez l&apos;évolution détaillée de vos dossiers et consultez les retours de l&apos;administration.
+            {t("Suivez l'évolution détaillée de vos dossiers et consultez les retours de l'administration.")}
           </p>
         </div>
         <button
@@ -97,7 +99,7 @@ export default function UserPermitsPage() {
           className="inline-flex items-center gap-2 rounded-xl bg-blue-600 px-4 py-2.5 text-sm font-semibold text-white shadow-xs hover:bg-blue-700"
         >
           <Plus className="h-4 w-4" />
-          Nouvelle demande
+          {t("Nouvelle demande")}
         </button>
       </div>
 
@@ -107,14 +109,14 @@ export default function UserPermitsPage() {
         <div className="rounded-2xl border border-slate-200 bg-white p-10 text-center">
           <FileText className="mx-auto h-9 w-9 text-slate-300" />
           <p className="mt-3 text-sm font-medium text-slate-700">
-            Aucune demande de permis enregistrée.
+            {t("Aucune demande de permis enregistrée.")}
           </p>
           <button
             type="button"
             onClick={() => setShowModal(true)}
             className="mt-4 rounded-xl bg-blue-600 px-4 py-2 text-xs font-semibold text-white hover:bg-blue-700"
           >
-            Déposer un dossier
+            {t("Déposer un dossier")}
           </button>
         </div>
       ) : (
@@ -133,18 +135,18 @@ export default function UserPermitsPage() {
                         {app.reference}
                       </span>
                       <span className="text-xs text-slate-400">
-                        Créé le{" "}
-                        {new Date(app.createdAt).toLocaleDateString("fr-FR")}
+                        {t("Créé le")}{" "}
+                        {new Date(app.createdAt).toLocaleDateString(locale)}
                       </span>
                     </div>
                     <h2 className="mt-2 text-lg font-bold text-slate-900">
-                      {app.permitType}
+                      {t(app.permitType)}
                     </h2>
                   </div>
                   <span
                     className={`rounded-full border px-3 py-1 text-xs font-semibold ${meta.colorClass}`}
                   >
-                    {meta.label}
+                    {t(meta.label)}
                   </span>
                 </div>
 
@@ -182,7 +184,7 @@ export default function UserPermitsPage() {
                 <div className="mt-5 grid grid-cols-1 gap-4 border-t border-slate-100 pt-4 md:grid-cols-2">
                   <div>
                     <p className="text-xs font-bold uppercase tracking-wider text-slate-400">
-                      Votre précision initiale
+                      {t("Votre précision initiale")}
                     </p>
                     <p className="mt-1 text-sm text-slate-700">
                       {app.applicantNotes}
@@ -190,11 +192,11 @@ export default function UserPermitsPage() {
                   </div>
                   <div>
                     <p className="text-xs font-bold uppercase tracking-wider text-slate-400">
-                      Observations de l&apos;administration
+                      {t("Observations de l'administration")}
                     </p>
                     <p className="mt-1 text-sm text-slate-700">
                       {app.adminObservations ||
-                        "Aucune observation complémentaire pour le moment."}
+                        t("Aucune observation complémentaire pour le moment.")}
                     </p>
                   </div>
                 </div>
@@ -202,14 +204,14 @@ export default function UserPermitsPage() {
                 {app.status === "DOCUMENTS_A_COMPLETER" && (
                   <div className="mt-4 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-amber-200 bg-amber-50 px-4 py-3">
                     <p className="text-xs font-medium text-amber-900">
-                      Des pièces complémentaires sont attendues. Envoyez-les directement en photo via la messagerie.
+                      {t("Des pièces complémentaires sont attendues. Envoyez-les directement en photo via la messagerie.")}
                     </p>
                     <Link
                       href="/dashboard/messagerie"
                       className="inline-flex items-center gap-1.5 rounded-lg bg-amber-600 px-3 py-1.5 text-xs font-semibold text-white hover:bg-amber-700"
                     >
                       <MessageSquare className="h-3.5 w-3.5" />
-                      Envoyer mes documents
+                      {t("Envoyer mes documents")}
                     </Link>
                   </div>
                 )}
@@ -225,7 +227,7 @@ export default function UserPermitsPage() {
           <div className="w-full max-w-lg rounded-2xl bg-white p-6 shadow-xl">
             <div className="flex items-center justify-between border-b border-slate-100 pb-3">
               <h2 className="text-lg font-bold text-slate-900">
-                Nouvelle demande de permis
+                {t("Nouvelle demande de permis")}
               </h2>
               <button
                 type="button"
@@ -245,7 +247,7 @@ export default function UserPermitsPage() {
             <form onSubmit={handleCreate} className="mt-4 space-y-4">
               <div>
                 <label className="mb-1.5 block text-sm font-medium text-slate-700">
-                  Catégorie / Démarche souhaitée
+                  {t("Catégorie / Démarche souhaitée")}
                 </label>
                 <select
                   value={permitType}
@@ -254,7 +256,7 @@ export default function UserPermitsPage() {
                 >
                   {PERMIT_TYPES.map((pt) => (
                     <option key={pt} value={pt}>
-                      {pt}
+                      {t(pt)}
                     </option>
                   ))}
                 </select>
@@ -262,14 +264,14 @@ export default function UserPermitsPage() {
 
               <div>
                 <label className="mb-1.5 block text-sm font-medium text-slate-700">
-                  Précisions sur votre dossier
+                  {t("Précisions sur votre dossier")}
                 </label>
                 <textarea
                   rows={4}
                   required
                   value={applicantNotes}
                   onChange={(e) => setApplicantNotes(e.target.value)}
-                  placeholder="Ex : Première demande, code de la route obtenu, pièces prêtes à envoyer..."
+                  placeholder={t("Ex : Première demande, code de la route obtenu, pièces prêtes à envoyer...")}
                   className="w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-sm text-slate-900 outline-none focus:border-blue-500"
                 />
               </div>
@@ -280,14 +282,14 @@ export default function UserPermitsPage() {
                   onClick={() => setShowModal(false)}
                   className="rounded-xl border border-slate-200 px-4 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50"
                 >
-                  Annuler
+                  {t("Annuler")}
                 </button>
                 <button
                   type="submit"
                   disabled={submitting}
                   className="rounded-xl bg-blue-600 px-5 py-2 text-sm font-semibold text-white hover:bg-blue-700 disabled:opacity-60"
                 >
-                  {submitting ? "Enregistrement..." : "Déposer ma demande"}
+                  {submitting ? t("Enregistrement...") : t("Déposer ma demande")}
                 </button>
               </div>
             </form>

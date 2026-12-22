@@ -15,6 +15,7 @@ import {
   X,
 } from "lucide-react";
 import type { ChatMessage, ConversationSummary, UserRole } from "@/lib/types";
+import { useLocale } from "@/lib/locale-context";
 
 interface MessagingWorkspaceProps {
   currentUserId: string;
@@ -22,9 +23,9 @@ interface MessagingWorkspaceProps {
   initialConversationId?: string;
 }
 
-function formatTime(iso: string): string {
+function formatTime(iso: string, locale: string): string {
   const date = new Date(iso);
-  return date.toLocaleString("fr-FR", {
+  return date.toLocaleString(locale, {
     day: "2-digit",
     month: "2-digit",
     hour: "2-digit",
@@ -80,6 +81,7 @@ export function MessagingWorkspace({
   currentUserRole,
   initialConversationId,
 }: MessagingWorkspaceProps) {
+  const { t, locale } = useLocale();
   const [conversations, setConversations] = useState<ConversationSummary[]>([]);
   const [selectedId, setSelectedId] = useState<string | null>(
     initialConversationId ?? null
@@ -243,7 +245,7 @@ export function MessagingWorkspace({
     const file = e.target.files?.[0];
     if (!file) return;
     if (file.size > 5 * 1024 * 1024) {
-      setError("La photo ne doit pas dépasser 5 Mo.");
+      setError(t("La photo ne doit pas dépasser 5 Mo."));
       return;
     }
     if (pendingImageUrl) URL.revokeObjectURL(pendingImageUrl);
@@ -263,7 +265,7 @@ export function MessagingWorkspace({
     const file = e.target.files?.[0];
     if (!file) return;
     if (file.size > 10 * 1024 * 1024) {
-      setError("Le fichier audio ne doit pas dépasser 10 Mo.");
+      setError(t("Le fichier audio ne doit pas dépasser 10 Mo."));
       return;
     }
     if (pendingAudio) URL.revokeObjectURL(pendingAudio.url);
@@ -276,7 +278,7 @@ export function MessagingWorkspace({
     setError(null);
     if (!navigator.mediaDevices?.getUserMedia || typeof MediaRecorder === "undefined") {
       setError(
-        "L'enregistrement micro direct n'est pas disponible sur ce navigateur. Vous pouvez importer un fichier audio à la place."
+        t("L'enregistrement micro direct n'est pas disponible sur ce navigateur. Vous pouvez importer un fichier audio à la place.")
       );
       audioInputRef.current?.click();
       return;
@@ -324,7 +326,7 @@ export function MessagingWorkspace({
       }, 1000);
     } catch {
       setError(
-        "Accès au microphone refusé ou indisponible. Vous pouvez importer un fichier audio."
+        t("Accès au microphone refusé ou indisponible. Vous pouvez importer un fichier audio.")
       );
     }
   }
@@ -361,7 +363,7 @@ export function MessagingWorkspace({
         });
         const data = await res.json();
         if (!res.ok) {
-          setError(data.error ?? "Échec de l'envoi de la photo.");
+          setError(t(data.error ?? "Échec de l'envoi de la photo."));
           setSending(false);
           return;
         }
@@ -385,7 +387,7 @@ export function MessagingWorkspace({
         });
         const data = await res.json();
         if (!res.ok) {
-          setError(data.error ?? "Échec de l'envoi du message vocal.");
+          setError(t(data.error ?? "Échec de l'envoi du message vocal."));
           setSending(false);
           return;
         }
@@ -399,7 +401,7 @@ export function MessagingWorkspace({
         });
         const data = await res.json();
         if (!res.ok) {
-          setError(data.error ?? "Échec de l'envoi du message.");
+          setError(t(data.error ?? "Échec de l'envoi du message."));
           setSending(false);
           return;
         }
@@ -409,7 +411,7 @@ export function MessagingWorkspace({
       await fetchMessages(selectedId);
       await fetchConversations(search);
     } catch {
-      setError("Erreur réseau lors de l'envoi.");
+      setError(t("Erreur réseau lors de l'envoi."));
     } finally {
       setSending(false);
     }
@@ -430,7 +432,7 @@ export function MessagingWorkspace({
         } min-h-0 flex-1 flex-col border-b border-slate-200 bg-slate-50/70 lg:col-span-4 lg:flex lg:border-b-0 lg:border-r`}>
           <div className="border-b border-slate-200 p-3 sm:p-4">
             <h2 className="text-sm font-bold text-slate-900">
-              Conversations clients
+              {t("Conversations clients")}
             </h2>
             <div className="relative mt-3">
               <Search className="pointer-events-none absolute left-3 top-2.5 h-4 w-4 text-slate-400" />
@@ -438,7 +440,7 @@ export function MessagingWorkspace({
                 type="text"
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
-                placeholder="Rechercher un utilisateur..."
+                placeholder={t("Rechercher un utilisateur...")}
                 className="w-full rounded-xl border border-slate-200 bg-white py-2 pl-9 pr-3 text-xs outline-none focus:border-blue-500"
               />
             </div>
@@ -447,11 +449,11 @@ export function MessagingWorkspace({
           <div className="custom-scrollbar min-h-0 flex-1 space-y-1 overflow-y-auto p-2">
             {loadingConvs ? (
               <div className="p-4 text-center text-xs text-slate-500">
-                Chargement des discussions...
+                {t("Chargement des discussions...")}
               </div>
             ) : conversations.length === 0 ? (
               <div className="p-4 text-center text-xs text-slate-500">
-                Aucune conversation trouvée.
+                {t("Aucune conversation trouvée.")}
               </div>
             ) : (
               conversations.map((conv) => {
@@ -481,7 +483,7 @@ export function MessagingWorkspace({
                             active ? "text-blue-100" : "text-slate-400"
                           }`}
                         >
-                          {new Date(conv.lastMessageAt).toLocaleDateString("fr-FR", {
+                          {new Date(conv.lastMessageAt).toLocaleDateString(locale, {
                             day: "2-digit",
                             month: "2-digit",
                           })}
@@ -499,7 +501,7 @@ export function MessagingWorkspace({
                           active ? "text-blue-50" : "text-slate-500"
                         }`}
                       >
-                        {conv.lastMessagePreview ?? "Démarrer la conversation"}
+                        {conv.lastMessagePreview ?? t("Démarrer la conversation")}
                       </p>
                     </div>
                     {conv.unreadCount > 0 && (
@@ -531,7 +533,7 @@ export function MessagingWorkspace({
       >
         {loadingConvs && !selectedConversation ? (
           <div className="flex flex-1 items-center justify-center p-8 text-sm text-slate-500">
-            Chargement de votre conversation...
+            {t("Chargement de votre conversation...")}
           </div>
         ) : selectedConversation ? (
           <>
@@ -542,11 +544,11 @@ export function MessagingWorkspace({
                   <button
                     type="button"
                     onClick={() => setMobileShowConversation(false)}
-                    aria-label="Retour à la liste des utilisateurs"
+                    aria-label={t("Retour à la liste des utilisateurs")}
                     className="inline-flex h-9 shrink-0 items-center justify-center gap-1.5 rounded-lg border border-slate-200 px-2.5 text-xs font-semibold text-slate-600 hover:bg-slate-50 lg:hidden"
                   >
                     <ArrowLeft className="h-4 w-4" />
-                    <span>Retour</span>
+                    <span>{t("Retour")}</span>
                   </button>
                 )}
                 {isAdmin ? (
@@ -561,18 +563,18 @@ export function MessagingWorkspace({
                   <h3 className="truncate text-sm font-bold text-slate-900">
                     {isAdmin
                       ? `${selectedConversation.userName} (${selectedConversation.userEmail})`
-                      : "Administration PermisPro"}
+                      : t("Administration PermisPro")}
                   </h3>
                   <p className="truncate text-xs text-slate-500">
                     {isAdmin
                       ? `${selectedConversation.subject} · ${selectedConversation.userPhone}`
-                      : "Votre conversation directe et sécurisée avec nos conseillers"}
+                      : t("Votre conversation directe et sécurisée avec nos conseillers")}
                   </p>
                 </div>
               </div>
               <span className="hidden shrink-0 items-center gap-1.5 rounded-full bg-emerald-50 px-2.5 py-1 text-[11px] font-semibold text-emerald-700 sm:inline-flex">
                 <span className="h-2 w-2 rounded-full bg-emerald-500" />
-                Temps réel
+                {t("Temps réel")}
               </span>
             </div>
 
@@ -580,11 +582,11 @@ export function MessagingWorkspace({
             <div className="custom-scrollbar flex-1 space-y-4 overflow-y-auto bg-slate-50/50 p-4 sm:p-6">
               {loadingMessages ? (
                 <div className="py-12 text-center text-sm text-slate-500">
-                  Chargement des messages...
+                  {t("Chargement des messages...")}
                 </div>
               ) : messages.length === 0 ? (
                 <div className="py-12 text-center text-sm text-slate-500">
-                  Aucun message pour le moment. Envoyez un texte, un vocal ou une photo ci-dessous.
+                  {t("Aucun message pour le moment. Envoyez un texte, un vocal ou une photo ci-dessous.")}
                 </div>
               ) : (
                 messages.map((msg) => {
@@ -617,8 +619,8 @@ export function MessagingWorkspace({
                           <span>·</span>
                           <span>
                             {msg.senderRole === "ADMIN"
-                              ? "Administration"
-                              : "Candidat"}
+                              ? t("Administration")
+                              : t("Candidat")}
                           </span>
                         </div>
 
@@ -627,7 +629,7 @@ export function MessagingWorkspace({
                             {/* eslint-disable-next-line @next/next/no-img-element */}
                             <img
                               src={msg.fileUrl}
-                              alt={msg.fileName ?? "Image partagée"}
+                              alt={msg.fileName ?? t("Image partagée")}
                               onClick={() => setZoomImageUrl(msg.fileUrl)}
                               className="max-h-64 w-auto cursor-pointer object-cover transition hover:opacity-95"
                             />
@@ -644,7 +646,7 @@ export function MessagingWorkspace({
                             />
                             {msg.durationSec ? (
                               <span className="text-[11px] opacity-80">
-                                Message vocal · {formatDuration(msg.durationSec)}
+                                {t("Message vocal")} · {formatDuration(msg.durationSec)}
                               </span>
                             ) : null}
                           </div>
@@ -661,9 +663,9 @@ export function MessagingWorkspace({
                             isMine ? "text-blue-100" : "text-slate-400"
                           }`}
                         >
-                          <span>{formatTime(msg.createdAt)}</span>
+                          <span>                          {formatTime(msg.createdAt, locale)}</span>
                           {isMine && (
-                            <span title={msg.isRead ? "Lu" : "Envoyé"}>
+                            <span title={msg.isRead ? t("Lu") : t("Envoyé")}>
                               {msg.isRead ? (
                                 <CheckCheck className="h-3.5 w-3.5 text-emerald-300" />
                               ) : (
@@ -706,7 +708,7 @@ export function MessagingWorkspace({
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img
                       src={pendingImageUrl}
-                      alt="Aperçu"
+                      alt={t("Aperçu")}
                       className="h-12 w-12 rounded-lg object-cover"
                     />
                     <div>
@@ -714,7 +716,7 @@ export function MessagingWorkspace({
                         {pendingImage?.name}
                       </p>
                       <p className="text-[11px] text-slate-500">
-                        Photo prête à être envoyée
+                        {t("Photo prête à être envoyée")}
                       </p>
                     </div>
                   </div>
@@ -752,7 +754,7 @@ export function MessagingWorkspace({
                 <div className="mb-3 flex items-center justify-between rounded-xl border border-rose-200 bg-rose-50 px-3.5 py-2.5">
                   <div className="flex items-center gap-2.5 text-xs font-semibold text-rose-700">
                     <span className="h-2.5 w-2.5 animate-pulse rounded-full bg-rose-600" />
-                    Enregistrement vocal en cours : {formatDuration(recordSeconds)}
+                    {t("Enregistrement vocal en cours")} : {formatDuration(recordSeconds)}
                   </div>
                   <button
                     type="button"
@@ -760,7 +762,7 @@ export function MessagingWorkspace({
                     className="inline-flex items-center gap-1.5 rounded-lg bg-rose-600 px-3 py-1.5 text-xs font-semibold text-white hover:bg-rose-700"
                   >
                     <Square className="h-3 w-3 fill-current" />
-                    Arrêter
+                    {t("Arrêter")}
                   </button>
                 </div>
               )}
@@ -785,7 +787,7 @@ export function MessagingWorkspace({
                   type="button"
                   onClick={() => imageInputRef.current?.click()}
                   disabled={recording || Boolean(pendingAudio)}
-                  title="Joindre une photo (5 Mo max)"
+                  title={t("Joindre une photo (5 Mo max)")}
                   className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-slate-200 bg-slate-50 text-slate-600 transition hover:bg-slate-100 disabled:opacity-40"
                 >
                   <ImageIcon className="h-4 w-4" />
@@ -795,7 +797,7 @@ export function MessagingWorkspace({
                   type="button"
                   onClick={recording ? stopRecording : startRecording}
                   disabled={Boolean(pendingImage)}
-                  title={recording ? "Arrêter l'enregistrement" : "Enregistrer un message vocal"}
+                  title={recording ? t("Arrêter l'enregistrement") : t("Enregistrer un message vocal")}
                   className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border transition disabled:opacity-40 ${
                     recording
                       ? "border-rose-300 bg-rose-600 text-white"
@@ -813,7 +815,7 @@ export function MessagingWorkspace({
                   type="button"
                   onClick={() => audioInputRef.current?.click()}
                   disabled={recording || Boolean(pendingImage)}
-                  title="Importer un fichier audio"
+                  title={t("Importer un fichier audio")}
                   className="hidden h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-slate-200 bg-slate-50 text-slate-600 transition hover:bg-slate-100 disabled:opacity-40 sm:flex"
                 >
                   <Upload className="h-4 w-4" />
@@ -831,10 +833,10 @@ export function MessagingWorkspace({
                   }}
                   placeholder={
                     pendingImage
-                      ? "Ajouter une légende à la photo (optionnel)..."
+                      ? t("Ajouter une légende à la photo (optionnel)...")
                       : pendingAudio
-                        ? "Ajouter une note au message vocal (optionnel)..."
-                        : "Écrivez votre message à l'administration..."
+                        ? t("Ajouter une note au message vocal (optionnel)...")
+                        : t("Écrivez votre message à l'administration...")
                   }
                   className="max-h-28 min-h-[40px] flex-1 resize-none rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-sm text-slate-900 outline-none focus:border-blue-500 focus:bg-white"
                 />
@@ -849,14 +851,14 @@ export function MessagingWorkspace({
                   className="inline-flex h-10 shrink-0 items-center gap-1.5 rounded-xl bg-blue-600 px-4 text-sm font-semibold text-white shadow-sm transition hover:bg-blue-700 disabled:opacity-50"
                 >
                   <Send className="h-4 w-4" />
-                  <span className="hidden sm:inline">Envoyer</span>
+                  <span className="hidden sm:inline">{t("Envoyer")}</span>
                 </button>
               </form>
             </div>
           </>
         ) : (
           <div className="flex flex-1 items-center justify-center p-8 text-sm text-slate-500">
-            Sélectionnez une conversation pour consulter les échanges.
+            {t("Sélectionnez une conversation pour consulter les échanges.")}
           </div>
         )}
       </section>

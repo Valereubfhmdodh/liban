@@ -1,12 +1,14 @@
 import Link from "next/link";
 import { Car, Mail, MapPin, Phone } from "lucide-react";
 import type { SiteContentData } from "@/lib/types";
+import { useLocale } from "@/lib/locale-context";
 
 interface SiteFooterProps {
   content: SiteContentData;
 }
 
 export function SiteFooter({ content }: SiteFooterProps) {
+  const { t } = useLocale();
   const year = new Date().getFullYear();
 
   return (
@@ -24,32 +26,32 @@ export function SiteFooter({ content }: SiteFooterProps) {
               </span>
             </Link>
             <p className="mt-3 max-w-md text-sm leading-relaxed text-slate-400">
-              {content.tagline}
+              {t(content.tagline)}
             </p>
             <p className="mt-4 text-xs leading-relaxed text-slate-500">
-              {content.legalCompanyInfo}
+              {t(content.legalCompanyInfo)}
             </p>
           </div>
 
           {/* Navigation */}
           <div>
             <h3 className="text-xs font-semibold uppercase tracking-wider text-white">
-              Navigation
+              {t("Navigation")}
             </h3>
             <ul className="mt-4 space-y-2.5 text-sm">
               <li>
                 <Link href="/" className="hover:text-white transition-colors">
-                  Accueil
+                  {t("Accueil")}
                 </Link>
               </li>
               <li>
                 <Link href="/a-propos" className="hover:text-white transition-colors">
-                  À propos
+                  {t("À propos")}
                 </Link>
               </li>
               <li>
                 <Link href="/services" className="hover:text-white transition-colors">
-                  Nos services
+                  {t("Nos services")}
                 </Link>
               </li>
             </ul>
@@ -58,12 +60,12 @@ export function SiteFooter({ content }: SiteFooterProps) {
           {/* Informations */}
           <div>
             <h3 className="text-xs font-semibold uppercase tracking-wider text-white">
-              Informations
+              {t("Informations")}
             </h3>
             <ul className="mt-4 space-y-2.5 text-sm">
               <li>
                 <Link href="/conditions" className="hover:text-white transition-colors">
-                  Conditions d&apos;utilisation
+                  {t("Conditions d'utilisation")}
                 </Link>
               </li>
               <li>
@@ -71,7 +73,7 @@ export function SiteFooter({ content }: SiteFooterProps) {
                   href="/conditions#confidentialite"
                   className="hover:text-white transition-colors"
                 >
-                  Politique de confidentialité
+                  {t("Politique de confidentialité")}
                 </Link>
               </li>
               <li>
@@ -79,12 +81,12 @@ export function SiteFooter({ content }: SiteFooterProps) {
                   href="/conditions#mentions-legales"
                   className="hover:text-white transition-colors"
                 >
-                  Mentions légales
+                  {t("Mentions légales")}
                 </Link>
               </li>
               <li>
                 <Link href="/inscription" className="hover:text-white transition-colors">
-                  Créer un compte
+                  {t("Créer un compte")}
                 </Link>
               </li>
             </ul>
@@ -93,7 +95,7 @@ export function SiteFooter({ content }: SiteFooterProps) {
           {/* Contact & Réseaux */}
           <div>
             <h3 className="text-xs font-semibold uppercase tracking-wider text-white">
-              Contact & Réseaux
+              {t("Contact & Réseaux")}
             </h3>
             <ul className="mt-4 space-y-2.5 text-sm text-slate-400">
               <li className="flex items-start gap-2">
@@ -146,9 +148,9 @@ export function SiteFooter({ content }: SiteFooterProps) {
 
         <div className="mt-10 flex flex-col items-center justify-between gap-3 border-t border-slate-800/80 pt-6 text-xs text-slate-500 sm:flex-row">
           <p>
-            © {year} {content.companyName}. Tous droits réservés.
+            © {year} {content.companyName}. {t("Tous droits réservés.")}
           </p>
-          <p>{content.contactHours}</p>
+          <p>{t(content.contactHours)}</p>
         </div>
       </div>
     </footer>

@@ -20,6 +20,8 @@ import {
   X,
 } from "lucide-react";
 import type { PublicUser } from "@/lib/types";
+import { useLocale } from "@/lib/locale-context";
+import { LanguageSwitcher } from "./LanguageSwitcher";
 
 interface DashboardShellProps {
   user: PublicUser;
@@ -28,6 +30,7 @@ interface DashboardShellProps {
 }
 
 export function DashboardShell({ user, mode, children }: DashboardShellProps) {
+  const { t } = useLocale();
   const pathname = usePathname();
   const router = useRouter();
   const [sidebarOpen, setSidebarOpen] = useState(false);
@@ -68,35 +71,35 @@ export function DashboardShell({ user, mode, children }: DashboardShellProps) {
   }
 
   const userLinks = [
-    { href: "/dashboard", label: "Accueil", icon: Home, exact: true },
-    { href: "/dashboard/profil", label: "Mon profil", icon: User },
+    { href: "/dashboard", label: t("Accueil"), icon: Home, exact: true },
+    { href: "/dashboard/profil", label: t("Mon profil"), icon: User },
     {
       href: "/dashboard/messagerie",
-      label: "Ma messagerie",
+      label: t("Ma messagerie"),
       icon: MessageSquare,
       badge: unreadMessages,
     },
     {
       href: "/dashboard/notifications",
-      label: "Notifications",
+      label: t("Notifications"),
       icon: Bell,
       badge: unreadNotifications,
     },
-    { href: "/dashboard/demandes", label: "Mes demandes", icon: FileText },
-    { href: "/dashboard/parametres", label: "Paramètres", icon: Settings },
+    { href: "/dashboard/demandes", label: t("Mes demandes"), icon: FileText },
+    { href: "/dashboard/parametres", label: t("Paramètres"), icon: Settings },
   ];
 
   const adminLinks = [
-    { href: "/admin", label: "Vue générale", icon: LayoutDashboard, exact: true },
-    { href: "/admin/utilisateurs", label: "Utilisateurs", icon: Users },
+    { href: "/admin", label: t("Vue générale"), icon: LayoutDashboard, exact: true },
+    { href: "/admin/utilisateurs", label: t("Utilisateurs"), icon: Users },
     {
       href: "/admin/messagerie",
-      label: "Messagerie",
+      label: t("Messagerie"),
       icon: MessageSquare,
       badge: unreadMessages,
     },
-    { href: "/admin/demandes", label: "Demandes de permis", icon: FileText },
-    { href: "/admin/contenus", label: "Gestion du site", icon: FileEdit },
+    { href: "/admin/demandes", label: t("Demandes de permis"), icon: FileText },
+    { href: "/admin/contenus", label: t("Gestion du site"), icon: FileEdit },
   ];
 
   const links = mode === "admin" ? adminLinks : userLinks;
@@ -119,7 +122,7 @@ export function DashboardShell({ user, mode, children }: DashboardShellProps) {
             <div>
               <p className="text-base font-bold leading-none">PermisPro</p>
               <p className="mt-0.5 text-[11px] text-slate-400">
-                {mode === "admin" ? "Administration" : "Espace Candidat"}
+                {mode === "admin" ? t("Administration") : t("Espace Candidat")}
               </p>
             </div>
           </Link>
@@ -127,7 +130,7 @@ export function DashboardShell({ user, mode, children }: DashboardShellProps) {
             type="button"
             onClick={() => setSidebarOpen(false)}
             className="rounded-lg p-1 text-slate-400 hover:bg-slate-800 hover:text-white lg:hidden"
-            aria-label="Fermer le menu"
+            aria-label={t("Fermer le menu")}
           >
             <X className="h-5 w-5" />
           </button>
@@ -178,7 +181,9 @@ export function DashboardShell({ user, mode, children }: DashboardShellProps) {
               className="flex items-center gap-2.5 rounded-xl border border-slate-800 bg-slate-900 px-3.5 py-2.5 text-xs font-semibold text-slate-200 hover:border-slate-700 hover:text-white"
             >
               <ShieldCheck className="h-4 w-4 text-blue-400" />
-              {mode === "admin" ? "Vue Espace Candidat" : "Aller au Panneau Admin"}
+              {mode === "admin"
+                ? t("Vue Espace Candidat")
+                : t("Aller au Panneau Admin")}
             </Link>
           </div>
         )}
@@ -211,7 +216,7 @@ export function DashboardShell({ user, mode, children }: DashboardShellProps) {
           className="flex w-full items-center gap-2.5 rounded-xl px-3.5 py-2.5 text-sm font-medium text-rose-300 transition hover:bg-rose-950/50 hover:text-rose-200"
         >
           <LogOut className="h-4 w-4" />
-          Déconnexion
+          {t("Déconnexion")}
         </button>
       </div>
     </div>
@@ -241,18 +246,18 @@ export function DashboardShell({ user, mode, children }: DashboardShellProps) {
               type="button"
               onClick={() => setSidebarOpen(true)}
               className="rounded-lg border border-slate-200 p-2 text-slate-700 hover:bg-slate-100 lg:hidden"
-              aria-label="Ouvrir la navigation"
+              aria-label={t("Ouvrir le menu")}
             >
               <Menu className="h-5 w-5" />
             </button>
             <div>
               <p className="text-sm font-bold text-slate-900">
                 {mode === "admin"
-                  ? "Tableau de bord Administrateur"
-                  : "Mon Espace Personnel"}
+                  ? t("Tableau de bord Administrateur")
+                  : t("Mon Espace Personnel")}
               </p>
               <p className="hidden text-xs text-slate-500 sm:block">
-                Connecté en tant que {user.fullName}
+                {t("Connecté en tant que")} {user.fullName}
               </p>
             </div>
           </div>
@@ -263,7 +268,7 @@ export function DashboardShell({ user, mode, children }: DashboardShellProps) {
               className="relative inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-50"
             >
               <MessageSquare className="h-4 w-4 text-blue-600" />
-              <span className="hidden sm:inline">Messagerie</span>
+              <span className="hidden sm:inline">{t("Messagerie")}</span>
               {unreadMessages > 0 && (
                 <span className="rounded-full bg-blue-600 px-1.5 py-0.5 text-[10px] font-bold text-white">
                   {unreadMessages}
@@ -274,7 +279,7 @@ export function DashboardShell({ user, mode, children }: DashboardShellProps) {
               <Link
                 href="/dashboard/notifications"
                 className="relative inline-flex items-center justify-center rounded-lg border border-slate-200 bg-white p-2 text-slate-700 hover:bg-slate-50"
-                aria-label="Notifications"
+                aria-label={t("Notifications")}
               >
                 <Bell className="h-4 w-4" />
                 {unreadNotifications > 0 && (
@@ -288,8 +293,9 @@ export function DashboardShell({ user, mode, children }: DashboardShellProps) {
               href="/"
               className="hidden rounded-lg border border-slate-200 px-3 py-1.5 text-xs font-medium text-slate-600 hover:bg-slate-50 sm:inline-block"
             >
-              Voir le site
+              {t("Voir le site")}
             </Link>
+            <LanguageSwitcher />
           </div>
         </header>
 

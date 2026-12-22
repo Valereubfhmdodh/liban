@@ -5,8 +5,11 @@ import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { ArrowRight, Car, CheckCircle2, Lock, Mail, Phone, User } from "lucide-react";
 import { PasswordInput } from "@/components/PasswordInput";
+import { useLocale } from "@/lib/locale-context";
+import { LanguageSwitcher } from "@/components/LanguageSwitcher";
 
 export default function InscriptionPage() {
+  const { t } = useLocale();
   const router = useRouter();
   const [fullName, setFullName] = useState("");
   const [email, setEmail] = useState("");
@@ -38,7 +41,7 @@ export default function InscriptionPage() {
       });
       const data = await res.json();
       if (!res.ok) {
-        setError(data.error ?? "Erreur lors de l'inscription.");
+        setError(t(data.error ?? "Erreur lors de l'inscription."));
         setLoading(false);
         return;
       }
@@ -52,7 +55,7 @@ export default function InscriptionPage() {
       router.push("/completer-profil");
       router.refresh();
     } catch {
-      setError("Erreur réseau. Veuillez réessayer.");
+      setError(t("Erreur réseau. Veuillez réessayer."));
       setLoading(false);
     }
   }
@@ -60,6 +63,9 @@ export default function InscriptionPage() {
   return (
     <div className="flex min-h-screen flex-col justify-center bg-slate-50 px-4 py-12 sm:px-6 lg:px-8">
       <div className="mx-auto w-full max-w-md">
+        <div className="mb-3 flex justify-end">
+          <LanguageSwitcher />
+        </div>
         <Link
           href="/"
           className="mx-auto flex w-fit items-center gap-2.5 text-slate-900"
@@ -70,10 +76,10 @@ export default function InscriptionPage() {
           <span className="text-xl font-bold tracking-tight">PermisPro</span>
         </Link>
         <h1 className="mt-6 text-center text-2xl font-extrabold tracking-tight text-slate-900">
-          Créer votre espace personnel
+          {t("Créer votre espace personnel")}
         </h1>
         <p className="mt-2 text-center text-sm text-slate-600">
-          Déposez votre dossier de permis et échangez en direct avec nos conseillers.
+          {t("Déposez votre dossier de permis et échangez en direct avec nos conseillers.")}
         </p>
       </div>
 
@@ -87,13 +93,13 @@ export default function InscriptionPage() {
 
           {confirmationRequired ? (
             <div className="rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm text-emerald-800">
-              Votre compte est créé. Consultez votre boîte e-mail et confirmez votre adresse avant de vous connecter.
+              {t("Votre compte est créé. Consultez votre boîte e-mail et confirmez votre adresse avant de vous connecter.")}
             </div>
           ) : (
           <form onSubmit={handleSubmit} className="space-y-4">
             <div>
               <label className="mb-1.5 block text-sm font-medium text-slate-700">
-                Nom et prénom
+                {t("Nom et prénom")}
               </label>
               <div className="relative">
                 <User className="pointer-events-none absolute left-3.5 top-3 h-4 w-4 text-slate-400" />
@@ -110,7 +116,7 @@ export default function InscriptionPage() {
 
             <div>
               <label className="mb-1.5 block text-sm font-medium text-slate-700">
-                Adresse e-mail
+                {t("Adresse e-mail")}
               </label>
               <div className="relative">
                 <Mail className="pointer-events-none absolute left-3.5 top-3 h-4 w-4 text-slate-400" />
@@ -127,7 +133,7 @@ export default function InscriptionPage() {
 
             <div>
               <label className="mb-1.5 block text-sm font-medium text-slate-700">
-                Numéro de téléphone
+                {t("Numéro de téléphone")}
               </label>
               <div className="relative">
                 <Phone className="pointer-events-none absolute left-3.5 top-3 h-4 w-4 text-slate-400" />
@@ -144,7 +150,7 @@ export default function InscriptionPage() {
 
             <div>
               <label className="mb-1.5 block text-sm font-medium text-slate-700">
-                Mot de passe (8 caractères min.)
+                {t("Mot de passe (8 caractères min.)")}
               </label>
               <div className="relative">
                 <Lock className="pointer-events-none absolute left-3.5 top-3 h-4 w-4 text-slate-400" />
@@ -161,7 +167,7 @@ export default function InscriptionPage() {
 
             <div>
               <label className="mb-1.5 block text-sm font-medium text-slate-700">
-                Confirmer le mot de passe
+                {t("Confirmer le mot de passe")}
               </label>
               <div className="relative">
                 <CheckCircle2 className="pointer-events-none absolute left-3.5 top-3 h-4 w-4 text-slate-400" />
@@ -184,19 +190,19 @@ export default function InscriptionPage() {
                 className="mt-0.5 h-4 w-4 rounded border-slate-300 text-blue-600 focus:ring-blue-500"
               />
               <span>
-                J&apos;accepte les{" "}
+                {t("J'accepte les")}{" "}
                 <Link
                   href="/conditions"
                   className="font-semibold text-blue-600 hover:underline"
                 >
-                  conditions d&apos;utilisation
+                  {t("conditions d'utilisation")}
                 </Link>{" "}
-                et la{" "}
+                {t("et la")}{" "}
                 <Link
                   href="/conditions#confidentialite"
                   className="font-semibold text-blue-600 hover:underline"
                 >
-                  politique de confidentialité
+                  {t("politique de confidentialité")}
                 </Link>
                 .
               </span>
@@ -207,16 +213,16 @@ export default function InscriptionPage() {
               disabled={loading}
               className="mt-2 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-blue-600 px-5 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-blue-700 disabled:opacity-60"
             >
-              {loading ? "Création du compte..." : "Créer mon compte"}
+              {loading ? t("Création du compte...") : t("Créer mon compte")}
               <ArrowRight className="h-4 w-4" />
             </button>
           </form>
           )}
 
           <p className="mt-6 text-center text-sm text-slate-600">
-            Déjà inscrit ?{" "}
+            {t("Déjà inscrit ?")}{" "}
             <Link href="/connexion" className="font-semibold text-blue-600 hover:underline">
-              Se connecter
+              {t("Se connecter")}
             </Link>
           </p>
         </div>

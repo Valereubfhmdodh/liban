@@ -1,5 +1,9 @@
 import type { Metadata } from "next";
 import { Plus_Jakarta_Sans, JetBrains_Mono } from "next/font/google";
+import { connection } from "next/server";
+import { headers } from "next/headers";
+import { LocaleProvider } from "@/lib/locale-context";
+import { getLocaleSettings } from "@/lib/locale-server";
 import "./globals.css";
 
 const plusJakarta = Plus_Jakarta_Sans({
@@ -19,14 +23,26 @@ export const metadata: Metadata = {
     "Plateforme professionnelle d'accompagnement, de suivi de dossier et de messagerie instantanée pour l'obtention de votre permis de conduire.",
 };
 
-export default function RootLayout({ children }: LayoutProps<"/">) {
+export default async function RootLayout({ children }: LayoutProps<"/">) {
+  await connection();
+  const [{ locale, preference }, requestHeaders] = await Promise.all([
+    getLocaleSettings(),
+    headers(),
+  ]);
+
   return (
     <html
-      lang="fr"
+      lang={locale}
       className={`${plusJakarta.variable} ${jetbrainsMono.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col bg-slate-50 text-slate-900">
-        {children}
+        <LocaleProvider
+          initialLocale={locale}
+          initialPreference={preference}
+          acceptLanguage={requestHeaders.get("accept-language")}
+        >
+          {children}
+        </LocaleProvider>
       </body>
     </html>
   );

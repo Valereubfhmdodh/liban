@@ -3,8 +3,10 @@
 import { useEffect, useRef, useState } from "react";
 import { Camera, CheckCircle2, Mail, Phone, Save, User } from "lucide-react";
 import type { PublicUser } from "@/lib/types";
+import { useLocale } from "@/lib/locale-context";
 
 export default function UserProfilePage() {
+  const { t } = useLocale();
   const fileInputRef = useRef<HTMLInputElement | null>(null);
   const [user, setUser] = useState<PublicUser | null>(null);
   const [fullName, setFullName] = useState("");
@@ -32,7 +34,7 @@ export default function UserProfilePage() {
     setError(null);
     setMessage(null);
     if (file.size > 5 * 1024 * 1024) {
-      setError("La photo ne doit pas dépasser 5 Mo.");
+      setError(t("La photo ne doit pas dépasser 5 Mo."));
       return;
     }
 
@@ -46,13 +48,13 @@ export default function UserProfilePage() {
       });
       const data = await res.json();
       if (!res.ok) {
-        setError(data.error ?? "Impossible de mettre à jour la photo.");
+        setError(t(data.error ?? "Impossible de mettre à jour la photo."));
       } else {
         setUser(data.user);
-        setMessage("Photo de profil mise à jour avec succès.");
+        setMessage(t("Photo de profil mise à jour avec succès."));
       }
     } catch {
-      setError("Erreur réseau lors de l'envoi de la photo.");
+      setError(t("Erreur réseau lors de l'envoi de la photo."));
     } finally {
       setUploadingAvatar(false);
       e.target.value = "";
@@ -73,13 +75,13 @@ export default function UserProfilePage() {
       });
       const data = await res.json();
       if (!res.ok) {
-        setError(data.error ?? "Impossible de mettre à jour le profil.");
+        setError(t(data.error ?? "Impossible de mettre à jour le profil."));
       } else {
         setUser(data.user);
-        setMessage("Vos informations ont été mises à jour avec succès.");
+        setMessage(t("Vos informations ont été mises à jour avec succès."));
       }
     } catch {
-      setError("Erreur réseau.");
+      setError(t("Erreur réseau."));
     } finally {
       setSaving(false);
     }
@@ -88,9 +90,9 @@ export default function UserProfilePage() {
   return (
     <div className="mx-auto max-w-3xl space-y-6">
       <div>
-        <h1 className="text-xl font-extrabold text-slate-900">Mon profil</h1>
+        <h1 className="text-xl font-extrabold text-slate-900">{t("Mon profil")}</h1>
         <p className="mt-1 text-sm text-slate-600">
-          Consultez et mettez à jour votre photo de profil et vos coordonnées personnelles.
+          {t("Consultez et mettez à jour votre photo de profil et vos coordonnées personnelles.")}
         </p>
       </div>
 
@@ -124,9 +126,9 @@ export default function UserProfilePage() {
             )}
           </div>
           <div>
-            <p className="text-sm font-bold text-slate-900">Photo de profil</p>
+            <p className="text-sm font-bold text-slate-900">{t("Photo de profil")}</p>
             <p className="mt-0.5 text-xs text-slate-500">
-              Visible par l&apos;administration pour vous identifier dans la messagerie et vos dossiers.
+              {t("Visible par l'administration pour vous identifier dans la messagerie et vos dossiers.")}
             </p>
             <input
               ref={fileInputRef}
@@ -142,7 +144,7 @@ export default function UserProfilePage() {
               className="mt-2.5 inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50 disabled:opacity-60"
             >
               <Camera className="h-3.5 w-3.5 text-blue-600" />
-              {uploadingAvatar ? "Envoi en cours..." : "Modifier ma photo"}
+              {uploadingAvatar ? t("Envoi en cours...") : t("Modifier ma photo")}
             </button>
           </div>
         </div>
@@ -150,7 +152,7 @@ export default function UserProfilePage() {
         <form onSubmit={handleSave} className="space-y-5">
           <div>
             <label className="mb-1.5 block text-sm font-medium text-slate-700">
-              Nom et prénom
+              {t("Nom et prénom")}
             </label>
             <div className="relative">
               <User className="pointer-events-none absolute left-3.5 top-3 h-4 w-4 text-slate-400" />
@@ -166,7 +168,7 @@ export default function UserProfilePage() {
 
           <div>
             <label className="mb-1.5 block text-sm font-medium text-slate-700">
-              Adresse e-mail
+              {t("Adresse e-mail")}
             </label>
             <div className="relative">
               <Mail className="pointer-events-none absolute left-3.5 top-3 h-4 w-4 text-slate-400" />
@@ -178,13 +180,13 @@ export default function UserProfilePage() {
               />
             </div>
             <p className="mt-1 text-xs text-slate-400">
-              L&apos;adresse e-mail identifie votre compte. Contactez l&apos;administration pour la modifier.
+              {t("L'adresse e-mail identifie votre compte. Contactez l'administration pour la modifier.")}
             </p>
           </div>
 
           <div>
             <label className="mb-1.5 block text-sm font-medium text-slate-700">
-              Numéro de téléphone
+              {t("Numéro de téléphone")}
             </label>
             <div className="relative">
               <Phone className="pointer-events-none absolute left-3.5 top-3 h-4 w-4 text-slate-400" />
@@ -205,7 +207,7 @@ export default function UserProfilePage() {
               className="inline-flex items-center gap-2 rounded-xl bg-blue-600 px-5 py-2.5 text-sm font-semibold text-white shadow-xs hover:bg-blue-700 disabled:opacity-60"
             >
               <Save className="h-4 w-4" />
-              {saving ? "Enregistrement..." : "Enregistrer les modifications"}
+              {saving ? t("Enregistrement...") : t("Enregistrer les modifications")}
             </button>
           </div>
         </form>

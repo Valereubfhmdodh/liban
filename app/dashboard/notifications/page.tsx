@@ -4,8 +4,10 @@ import Link from "next/link";
 import { useCallback, useEffect, useState } from "react";
 import { Bell, CheckCheck, FileText, Info, MessageSquare } from "lucide-react";
 import type { AppNotification } from "@/lib/types";
+import { useLocale } from "@/lib/locale-context";
 
 export default function NotificationsPage() {
+  const { t, locale } = useLocale();
   const [notifications, setNotifications] = useState<AppNotification[]>([]);
   const [loading, setLoading] = useState(true);
 
@@ -64,10 +66,10 @@ export default function NotificationsPage() {
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
           <h1 className="text-xl font-extrabold text-slate-900">
-            Mes notifications
+            {t("Mes notifications")}
           </h1>
           <p className="mt-1 text-sm text-slate-600">
-            Restez informé en temps réel de chaque message et changement de statut de dossier.
+            {t("Restez informé en temps réel de chaque message et changement de statut de dossier.")}
           </p>
         </div>
         {unreadCount > 0 && (
@@ -77,7 +79,7 @@ export default function NotificationsPage() {
             className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-4 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50"
           >
             <CheckCheck className="h-4 w-4 text-blue-600" />
-            Tout marquer comme lu ({unreadCount})
+            {t("Tout marquer comme lu")} ({unreadCount})
           </button>
         )}
       </div>
@@ -89,7 +91,7 @@ export default function NotificationsPage() {
           <div className="rounded-2xl border border-slate-200 bg-white p-10 text-center">
             <Bell className="mx-auto h-8 w-8 text-slate-300" />
             <p className="mt-3 text-sm font-medium text-slate-600">
-              Vous n&apos;avez aucune notification pour le moment.
+              {t("Vous n'avez aucune notification pour le moment.")}
             </p>
           </div>
         ) : (
@@ -123,17 +125,17 @@ export default function NotificationsPage() {
                   <div>
                     <div className="flex items-center gap-2">
                       <h2 className="text-sm font-bold text-slate-900">
-                        {n.title}
+                        {t(n.title)}
                       </h2>
                       {!n.isRead && (
                         <span className="rounded-full bg-blue-600 px-2 py-0.5 text-[10px] font-bold text-white">
-                          Nouveau
+                          {t("Nouveau")}
                         </span>
                       )}
                     </div>
-                    <p className="mt-1 text-sm text-slate-600">{n.body}</p>
+                    <p className="mt-1 text-sm text-slate-600">{t(n.body)}</p>
                     <p className="mt-1.5 text-xs text-slate-400">
-                      {new Date(n.createdAt).toLocaleString("fr-FR")}
+                      {new Date(n.createdAt).toLocaleString(locale)}
                     </p>
                   </div>
                 </div>
@@ -142,7 +144,7 @@ export default function NotificationsPage() {
                     href={n.link}
                     className="shrink-0 rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-50"
                   >
-                    Ouvrir
+                    {t("Ouvrir")}
                   </Link>
                 )}
               </div>

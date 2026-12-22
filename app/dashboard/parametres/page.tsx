@@ -4,8 +4,10 @@ import { useEffect, useState } from "react";
 import { Bell, CheckCircle2, Lock, Save } from "lucide-react";
 import type { PublicUser } from "@/lib/types";
 import { PasswordInput } from "@/components/PasswordInput";
+import { useLocale } from "@/lib/locale-context";
 
 export default function SettingsPage() {
+  const { t } = useLocale();
   const [user, setUser] = useState<PublicUser | null>(null);
   const [emailNotifications, setEmailNotifications] = useState(true);
   const [soundNotifications, setSoundNotifications] = useState(true);
@@ -47,7 +49,7 @@ export default function SettingsPage() {
       }),
     });
     if (res.ok) {
-      setPrefMessage("Préférences enregistrées.");
+      setPrefMessage(t("Préférences enregistrées."));
     }
     setSavingPref(false);
   }
@@ -68,7 +70,7 @@ export default function SettingsPage() {
     });
     const data = await res.json();
     if (!res.ok) {
-      setPwError(data.error ?? "Erreur lors de la modification.");
+      setPwError(t(data.error ?? "Erreur lors de la modification."));
     } else {
       setPwMessage(data.message);
       setCurrentPassword("");
@@ -81,9 +83,9 @@ export default function SettingsPage() {
   return (
     <div className="mx-auto max-w-3xl space-y-6">
       <div>
-        <h1 className="text-xl font-extrabold text-slate-900">Paramètres</h1>
+        <h1 className="text-xl font-extrabold text-slate-900">{t("Paramètres")}</h1>
         <p className="mt-1 text-sm text-slate-600">
-          Gérez vos préférences de notification et la sécurité de votre compte.
+          {t("Gérez vos préférences de notification et la sécurité de votre compte.")}
         </p>
       </div>
 
@@ -95,7 +97,7 @@ export default function SettingsPage() {
         <div className="flex items-center gap-2.5">
           <Bell className="h-5 w-5 text-blue-600" />
           <h2 className="text-base font-bold text-slate-900">
-            Alertes & Notifications
+            {t("Alertes & Notifications")}
           </h2>
         </div>
 
@@ -110,10 +112,10 @@ export default function SettingsPage() {
           <label className="flex items-center justify-between rounded-xl border border-slate-200 p-4">
             <div>
               <p className="text-sm font-semibold text-slate-900">
-                Alertes par e-mail
+                {t("Alertes par e-mail")}
               </p>
               <p className="text-xs text-slate-500">
-                Recevoir un récapitulatif lors des mises à jour importantes de dossier.
+                {t("Recevoir un récapitulatif lors des mises à jour importantes de dossier.")}
               </p>
             </div>
             <input
@@ -127,10 +129,10 @@ export default function SettingsPage() {
           <label className="flex items-center justify-between rounded-xl border border-slate-200 p-4">
             <div>
               <p className="text-sm font-semibold text-slate-900">
-                Alertes visuelles temps réel
+                {t("Alertes visuelles temps réel")}
               </p>
               <p className="text-xs text-slate-500">
-                Notification instantanée à l&apos;arrivée d&apos;un message de l&apos;administration.
+                {t("Notification instantanée à l'arrivée d'un message de l'administration.")}
               </p>
             </div>
             <input
@@ -148,7 +150,7 @@ export default function SettingsPage() {
           className="mt-5 inline-flex items-center gap-2 rounded-xl bg-blue-600 px-4 py-2.5 text-sm font-semibold text-white hover:bg-blue-700 disabled:opacity-60"
         >
           <Save className="h-4 w-4" />
-          {savingPref ? "Enregistrement..." : "Sauvegarder"}
+          {savingPref ? t("Enregistrement...") : t("Sauvegarder")}
         </button>
       </form>
 
@@ -160,7 +162,7 @@ export default function SettingsPage() {
         <div className="flex items-center gap-2.5">
           <Lock className="h-5 w-5 text-blue-600" />
           <h2 className="text-base font-bold text-slate-900">
-            Modifier mon mot de passe
+            {t("Modifier mon mot de passe")}
           </h2>
         </div>
 
@@ -179,7 +181,7 @@ export default function SettingsPage() {
         <div className="mt-4 space-y-4">
           <div>
             <label className="mb-1.5 block text-sm font-medium text-slate-700">
-              Mot de passe actuel
+              {t("Mot de passe actuel")}
             </label>
             <PasswordInput
               required
@@ -191,7 +193,7 @@ export default function SettingsPage() {
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             <div>
               <label className="mb-1.5 block text-sm font-medium text-slate-700">
-                Nouveau mot de passe
+                {t("Nouveau mot de passe")}
               </label>
               <PasswordInput
                 required
@@ -203,7 +205,7 @@ export default function SettingsPage() {
             </div>
             <div>
               <label className="mb-1.5 block text-sm font-medium text-slate-700">
-                Confirmer
+                {t("Confirmer")}
               </label>
               <PasswordInput
                 required
@@ -221,7 +223,7 @@ export default function SettingsPage() {
           disabled={savingPw}
           className="mt-5 inline-flex items-center gap-2 rounded-xl bg-slate-900 px-4 py-2.5 text-sm font-semibold text-white hover:bg-slate-800 disabled:opacity-60"
         >
-          {savingPw ? "Mise à jour..." : "Changer le mot de passe"}
+          {savingPw ? t("Mise à jour...") : t("Changer le mot de passe")}
         </button>
       </form>
     </div>

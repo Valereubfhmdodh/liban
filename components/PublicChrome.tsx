@@ -1,6 +1,8 @@
 import { connection } from "next/server";
 import { Suspense } from "react";
 import { getSiteContent } from "@/lib/db";
+import { getLocaleSettings } from "@/lib/locale-server";
+import type { Locale } from "@/lib/i18n";
 import type { SiteContentData } from "@/lib/types";
 import { SiteFooter } from "./SiteFooter";
 import { SiteHeader } from "./SiteHeader";
@@ -8,15 +10,18 @@ import { SiteHeader } from "./SiteHeader";
 async function PublicChromeInner({
   children,
 }: {
-  children: (content: SiteContentData) => React.ReactNode;
+  children: (content: SiteContentData, locale: Locale) => React.ReactNode;
 }) {
   await connection();
-  const content = await getSiteContent();
+  const [content, { locale }] = await Promise.all([
+    getSiteContent(),
+    getLocaleSettings(),
+  ]);
 
   return (
     <div className="flex min-h-screen flex-col bg-slate-50">
       <SiteHeader companyName={content.companyName} />
-      <main className="flex-1">{children(content)}</main>
+      <main className="flex-1">{children(content, locale)}</main>
       <SiteFooter content={content} />
     </div>
   );
@@ -25,7 +30,7 @@ async function PublicChromeInner({
 export function PublicChrome({
   children,
 }: {
-  children: (content: SiteContentData) => React.ReactNode;
+  children: (content: SiteContentData, locale: Locale) => React.ReactNode;
 }) {
   return (
     <Suspense

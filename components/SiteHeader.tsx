@@ -12,6 +12,8 @@ import {
   X,
 } from "lucide-react";
 import type { PublicUser } from "@/lib/types";
+import { useLocale } from "@/lib/locale-context";
+import { LanguageSwitcher } from "./LanguageSwitcher";
 
 interface SiteHeaderProps {
   companyName: string;
@@ -24,6 +26,7 @@ const NAV_LINKS = [
 ];
 
 export function SiteHeader({ companyName }: SiteHeaderProps) {
+  const { t } = useLocale();
   const pathname = usePathname();
   const router = useRouter();
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -70,13 +73,13 @@ export function SiteHeader({ companyName }: SiteHeaderProps) {
             <span className="text-lg font-bold tracking-tight leading-none">
               {companyName}
             </span>
-            <span className="text-[11px] font-medium text-slate-500">
-              Accompagnement Permis
+            <span className="hidden text-[11px] font-medium text-slate-500 sm:block">
+              {t("Accompagnement Permis")}
             </span>
           </div>
         </Link>
 
-        <nav className="hidden items-center gap-1 md:flex" aria-label="Navigation principale">
+        <nav className="hidden items-center gap-1 md:flex" aria-label={t("Navigation principale")}>
           {NAV_LINKS.map((link) => {
             const active =
               link.href === "/"
@@ -92,13 +95,14 @@ export function SiteHeader({ companyName }: SiteHeaderProps) {
                     : "text-slate-600 hover:bg-slate-100 hover:text-slate-900"
                 }`}
               >
-                {link.label}
+                {t(link.label)}
               </Link>
             );
           })}
         </nav>
 
         <div className="hidden items-center gap-2.5 md:flex">
+          <LanguageSwitcher />
           {authLoaded && user ? (
             <>
               <Link
@@ -110,7 +114,7 @@ export function SiteHeader({ companyName }: SiteHeaderProps) {
                 ) : (
                   <LayoutDashboard className="h-4 w-4" />
                 )}
-                {user.role === "ADMIN" ? "Administration" : "Mon espace"}
+                {user.role === "ADMIN" ? t("Administration") : t("Mon espace")}
               </Link>
               <button
                 type="button"
@@ -118,7 +122,7 @@ export function SiteHeader({ companyName }: SiteHeaderProps) {
                 className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm font-medium text-slate-700 transition hover:bg-slate-50"
               >
                 <LogOut className="h-4 w-4" />
-                Déconnexion
+                {t("Déconnexion")}
               </button>
             </>
           ) : (
@@ -127,32 +131,35 @@ export function SiteHeader({ companyName }: SiteHeaderProps) {
                 href="/connexion"
                 className="rounded-lg border border-slate-200 bg-white px-4 py-2 text-sm font-semibold text-slate-700 transition hover:bg-slate-50"
               >
-                Connexion
+                {t("Connexion")}
               </Link>
               <Link
                 href="/inscription"
                 className="rounded-lg bg-blue-600 px-4 py-2 text-sm font-semibold text-white shadow-sm shadow-blue-600/20 transition hover:bg-blue-700"
               >
-                Inscription
+                {t("Inscription")}
               </Link>
             </>
           )}
         </div>
 
-        <button
-          type="button"
-          onClick={() => setMobileOpen((prev) => !prev)}
-          className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-slate-200 text-slate-700 hover:bg-slate-100 md:hidden"
-          aria-expanded={mobileOpen}
-          aria-label="Ouvrir le menu"
-        >
-          {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
-        </button>
+        <div className="flex items-center gap-2 md:hidden">
+          <LanguageSwitcher />
+          <button
+            type="button"
+            onClick={() => setMobileOpen((prev) => !prev)}
+            className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-slate-200 text-slate-700 hover:bg-slate-100"
+            aria-expanded={mobileOpen}
+            aria-label={t("Ouvrir le menu")}
+          >
+            {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+          </button>
+        </div>
       </div>
 
       {mobileOpen && (
         <div className="border-t border-slate-200 bg-white px-4 pb-5 pt-3 md:hidden">
-          <nav className="flex flex-col gap-1" aria-label="Navigation mobile">
+          <nav className="flex flex-col gap-1" aria-label={t("Navigation principale")}>
             {NAV_LINKS.map((link) => {
               const active =
                 link.href === "/"
@@ -169,7 +176,7 @@ export function SiteHeader({ companyName }: SiteHeaderProps) {
                       : "text-slate-700 hover:bg-slate-100"
                   }`}
                 >
-                  {link.label}
+                  {t(link.label)}
                 </Link>
               );
             })}
@@ -184,7 +191,9 @@ export function SiteHeader({ companyName }: SiteHeaderProps) {
                   className="inline-flex items-center justify-center gap-2 rounded-lg bg-blue-600 px-4 py-2.5 text-sm font-semibold text-white"
                 >
                   <LayoutDashboard className="h-4 w-4" />
-                  {user.role === "ADMIN" ? "Panneau Admin" : "Mon tableau de bord"}
+                  {user.role === "ADMIN"
+                    ? t("Panneau Admin")
+                    : t("Mon tableau de bord")}
                 </Link>
                 <button
                   type="button"
@@ -192,7 +201,7 @@ export function SiteHeader({ companyName }: SiteHeaderProps) {
                   className="inline-flex items-center justify-center gap-2 rounded-lg border border-slate-200 px-4 py-2.5 text-sm font-medium text-slate-700"
                 >
                   <LogOut className="h-4 w-4" />
-                  Déconnexion
+                  {t("Déconnexion")}
                 </button>
               </>
             ) : (
@@ -202,14 +211,14 @@ export function SiteHeader({ companyName }: SiteHeaderProps) {
                   onClick={() => setMobileOpen(false)}
                   className="inline-flex items-center justify-center rounded-lg border border-slate-200 px-4 py-2.5 text-sm font-semibold text-slate-700"
                 >
-                  Connexion
+                  {t("Connexion")}
                 </Link>
                 <Link
                   href="/inscription"
                   onClick={() => setMobileOpen(false)}
                   className="inline-flex items-center justify-center rounded-lg bg-blue-600 px-4 py-2.5 text-sm font-semibold text-white"
                 >
-                  Inscription gratuite
+                  {t("Inscription gratuite")}
                 </Link>
               </>
             )}

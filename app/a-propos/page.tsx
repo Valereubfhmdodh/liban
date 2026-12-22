@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Award, CheckCircle2, Compass, HeartHandshake, Target, Users } from "lucide-react";
 import { PublicChrome } from "@/components/PublicChrome";
+import { translate } from "@/lib/i18n";
 
 const TEAM = [
   {
@@ -23,19 +24,19 @@ const TEAM = [
 export default function AboutPage() {
   return (
     <PublicChrome>
-      {(content) => (
+      {(content, locale) => (
         <>
           <section className="border-b border-slate-200 bg-white py-14 sm:py-20">
             <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
               <div className="max-w-3xl">
                 <span className="text-xs font-bold uppercase tracking-wider text-blue-600">
-                  À propos de {content.companyName}
+                  {translate(locale, "À propos de")} {content.companyName}
                 </span>
                 <h1 className="mt-2 text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl">
-                  Une équipe engagée pour simplifier l&apos;accès au permis de conduire
+                  {translate(locale, "Une équipe engagée pour simplifier l'accès au permis de conduire")}
                 </h1>
                 <p className="mt-4 text-base leading-relaxed text-slate-600">
-                  {content.aboutHistory}
+                  {translate(locale, content.aboutHistory)}
                 </p>
               </div>
             </div>
@@ -47,9 +48,9 @@ export default function AboutPage() {
                 <span className="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-blue-50 text-blue-600">
                   <Target className="h-5 w-5" />
                 </span>
-                <h2 className="mt-4 text-xl font-bold text-slate-900">Notre mission</h2>
+                <h2 className="mt-4 text-xl font-bold text-slate-900">{translate(locale, "Notre mission")}</h2>
                 <p className="mt-2 text-sm leading-relaxed text-slate-600">
-                  {content.aboutMission}
+                  {translate(locale, content.aboutMission)}
                 </p>
               </div>
 
@@ -57,9 +58,9 @@ export default function AboutPage() {
                 <span className="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-indigo-50 text-indigo-600">
                   <Compass className="h-5 w-5" />
                 </span>
-                <h2 className="mt-4 text-xl font-bold text-slate-900">Notre vision</h2>
+                <h2 className="mt-4 text-xl font-bold text-slate-900">{translate(locale, "Notre vision")}</h2>
                 <p className="mt-2 text-sm leading-relaxed text-slate-600">
-                  {content.aboutVision}
+                  {translate(locale, content.aboutVision)}
                 </p>
               </div>
             </div>
@@ -71,7 +72,7 @@ export default function AboutPage() {
                     <Award className="h-5 w-5" />
                   </span>
                   <h2 className="text-xl font-bold text-slate-900">
-                    Nos objectifs & valeurs
+                    {translate(locale, "Nos objectifs & valeurs")}
                   </h2>
                 </div>
                 <ul className="mt-5 space-y-3">
@@ -81,7 +82,7 @@ export default function AboutPage() {
                       className="flex items-start gap-3 rounded-xl border border-slate-100 bg-slate-50 px-4 py-3 text-sm text-slate-700"
                     >
                       <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-600" />
-                      <span>{val}</span>
+                      <span>{translate(locale, val)}</span>
                     </li>
                   ))}
                 </ul>
@@ -93,10 +94,10 @@ export default function AboutPage() {
                     <HeartHandshake className="h-5 w-5" />
                   </span>
                   <h2 className="mt-4 text-xl font-bold">
-                    Notre engagement envers nos clients
+                    {translate(locale, "Notre engagement envers nos clients")}
                   </h2>
                   <p className="mt-3 text-sm leading-relaxed text-slate-300">
-                    {content.aboutCommitment}
+                    {translate(locale, content.aboutCommitment)}
                   </p>
                 </div>
                 <div className="mt-6 flex flex-wrap gap-3">
@@ -104,13 +105,13 @@ export default function AboutPage() {
                     href="/inscription"
                     className="rounded-xl bg-blue-600 px-4 py-2.5 text-sm font-semibold text-white hover:bg-blue-500"
                   >
-                    Créer mon espace
+                    {translate(locale, "Créer mon espace")}
                   </Link>
                   <Link
                     href="/connexion"
                     className="rounded-xl border border-white/20 px-4 py-2.5 text-sm font-semibold text-white hover:bg-white/10"
                   >
-                    Se connecter
+                    {translate(locale, "Se connecter")}
                   </Link>
                 </div>
               </div>
@@ -121,7 +122,7 @@ export default function AboutPage() {
               <div className="flex items-center gap-2.5">
                 <Users className="h-5 w-5 text-blue-600" />
                 <h2 className="text-2xl font-bold text-slate-900">
-                  L&apos;équipe d&apos;accompagnement
+                  {translate(locale, "L'équipe d'accompagnement")}
                 </h2>
               </div>
               <div className="mt-6 grid grid-cols-1 gap-6 md:grid-cols-3">
@@ -140,10 +141,10 @@ export default function AboutPage() {
                       {member.name}
                     </h3>
                     <p className="text-xs font-semibold text-blue-600">
-                      {member.role}
+                      {translate(locale, member.role)}
                     </p>
                     <p className="mt-2.5 text-sm leading-relaxed text-slate-600">
-                      {member.bio}
+                      {translate(locale, member.bio)}
                     </p>
                   </div>
                 ))}
